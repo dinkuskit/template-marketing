@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { pageByPath } from "../site";
+
+const page = pageByPath("/about");
+---
+
+<BaseLayout {...page}>
+	<article class="prose">
+		<h1>A starter that keeps its promises</h1>
+		<p>
+			This template exists so a marketing site can launch without a missing title tag, a
+			skipped heading, or an image that crawlers cannot describe.
+		</p>
+		<h2>What stays strict</h2>
+		<p>
+			Page titles, descriptions, paths, and Open Graph images fail closed. Empty alt text,
+			filename alt text, and heading skips are rejected in tests before a build ships.
+		</p>
+		<h2>What you replace</h2>
+		<p>
+			Change the Lumen name, origin, and catalog copy. Keep the layout landmarks and the SEO
+			resolver; they are the product contract for this starter.
+		</p>
+	</article>
+</BaseLayout>

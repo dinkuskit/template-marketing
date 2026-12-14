@@ -1,0 +1,8 @@
+import { defineConfig } from "astro/config";
+
+import { site } from "./src/site.ts";
+
+export default defineConfig({
+	site: site.origin,
+	trailingSlash: "never",
+});

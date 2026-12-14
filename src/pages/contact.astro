@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { pageByPath } from "../site";
+
+const page = pageByPath("/contact");
+---
+
+<BaseLayout {...page}>
+	<section class="prose" aria-labelledby="contact-heading">
+		<h1 id="contact-heading">Write to the maintainers</h1>
+		<p>
+			This form is a labeled static pattern. Wire the action to your own handler when you fork
+			the starter.
+		</p>
+		<form id="contact-form" method="get" action="#contact-form" aria-describedby="contact-hint">
+			<p id="contact-hint" class="hint">
+				Name, email, and message are required. Submitting stays on this page until you connect
+				a backend.
+			</p>
+			<label for="contact-name">
+				Name
+				<input
+					id="contact-name"
+					name="name"
+					type="text"
+					autocomplete="name"
+					required
+				/>
+			</label>
+			<label for="contact-email">
+				Email
+				<input
+					id="contact-email"
+					name="email"
+					type="email"
+					autocomplete="email"
+					required
+				/>
+			</label>
+			<label for="contact-message">
+				Message
+				<textarea id="contact-message" name="message" rows="6" required></textarea>
+			</label>
+			<button type="submit">Send message</button>
+		</form>
+	</section>
+</BaseLayout>

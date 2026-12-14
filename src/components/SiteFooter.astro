@@ -1,0 +1,20 @@
+---
+import { site } from "../site";
+
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="site-footer">
+	<nav aria-label="Footer">
+		<ul>
+			<li><a href="/">Home</a></li>
+			<li><a href="/about">About</a></li>
+			<li><a href="/contact">Contact</a></li>
+		</ul>
+	</nav>
+	<p>
+		<small>
+			© {year} {site.name}. A DinkusKit marketing starter for EmDash.
+		</small>
+	</p>
+</footer>
