@@ -1,0 +1,27 @@
+---
+import SeoHead from "../components/SeoHead.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { resolvePageMetadata, type PageMetadataInput } from "../lib/seo";
+import { site } from "../site";
+import "../styles/global.css";
+
+type Props = PageMetadataInput;
+
+const metadata = resolvePageMetadata(site, Astro.props);
+---
+
+<!doctype html>
+<html lang={metadata.htmlLang}>
+	<head>
+		<SeoHead metadata={metadata} />
+	</head>
+	<body>
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		<SiteHeader path={Astro.props.path} />
+		<main id="main-content" tabindex="-1">
+			<slot />
+		</main>
+		<SiteFooter />
+	</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "@dinkuskit/template-marketing",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Marketing-site starter for EmDash · Astro",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dinkuskit/template-marketing.git"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "lint": "oxlint src tests scripts && node scripts/ban-any.mjs",
+    "test": "node --test tests/workflows/*.test.mjs tests/unit/*.test.ts tests/html/*.test.ts"
+  },
+  "dependencies": {
+    "astro": "7.5.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "24.10.1",
+    "oxlint": "1.98.0",
+    "typescript": "5.9.3"
+  }
+}

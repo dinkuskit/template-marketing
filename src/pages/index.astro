@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { pageByPath } from "../site";
+
+const page = pageByPath("/");
+---
+
+<BaseLayout {...page}>
+	<section class="hero" aria-labelledby="home-heading">
+		<p class="lede">EmDash marketing starter</p>
+		<h1 id="home-heading">Ship the story before the store</h1>
+		<p>
+			Lumen is the public marketing surface for a DinkusKit site: one layout, honest metadata,
+			and landmarks that stay intact when you swap in your own copy.
+		</p>
+	</section>
+	<ul class="features">
+		<li>
+			<h2>Canonical pages</h2>
+			<p>Every route resolves a single canonical URL, Open Graph tags, and JSON-LD.</p>
+		</li>
+		<li>
+			<h2>Readable structure</h2>
+			<p>One h1, no skipped heading levels, and labeled navigation in header and footer.</p>
+		</li>
+		<li>
+			<h2>Fork-ready copy</h2>
+			<p>Replace the catalog in <code>src/site.ts</code> and the document contract stays put.</p>
+		</li>
+	</ul>
+</BaseLayout>

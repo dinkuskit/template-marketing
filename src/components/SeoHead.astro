@@ -1,0 +1,34 @@
+---
+import type { ResolvedPageMetadata } from "../lib/seo";
+
+interface Props {
+	metadata: ResolvedPageMetadata;
+}
+
+const { metadata } = Astro.props;
+const { openGraph } = metadata;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{metadata.documentTitle}</title>
+<meta name="description" content={metadata.description} />
+<meta name="robots" content={metadata.robots} />
+<link rel="canonical" href={metadata.canonicalUrl} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta property="og:title" content={openGraph.title} />
+<meta property="og:description" content={openGraph.description} />
+<meta property="og:url" content={openGraph.url} />
+<meta property="og:type" content={openGraph.type} />
+<meta property="og:site_name" content={openGraph.siteName} />
+<meta property="og:locale" content={openGraph.locale} />
+<meta property="og:image" content={openGraph.image.url} />
+<meta property="og:image:alt" content={openGraph.image.alt} />
+<meta property="og:image:width" content={String(openGraph.image.width)} />
+<meta property="og:image:height" content={String(openGraph.image.height)} />
+<meta name="twitter:card" content={metadata.twitterCard} />
+<meta name="twitter:title" content={openGraph.title} />
+<meta name="twitter:description" content={openGraph.description} />
+<meta name="twitter:image" content={openGraph.image.url} />
+<meta name="twitter:image:alt" content={openGraph.image.alt} />
+<script type="application/ld+json" set:html={JSON.stringify(metadata.jsonLd)} />
